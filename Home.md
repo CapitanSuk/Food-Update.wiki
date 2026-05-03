@@ -4,7 +4,7 @@ Here you will learn how to change the food balance and create your own addon for
 **This page is under construction**
 
 ***
-### Contents
+**Contents**
 * [Basics. Presets](#Presets)
 * * [Presets loading](#presets_loading)
 * * * Default presets
