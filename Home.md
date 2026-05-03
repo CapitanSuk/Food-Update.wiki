@@ -3,7 +3,7 @@ Here you will learn how to change the food balance and create your own addon for
 
 **This page is under construction**
 
-# Presets
+# Basics. Presets
 Presets are a key element of Food Update 2.0 They determine what effects player will gain or lose from eating food. Each preset looks something like this:<br>
 `data merge storage food_update:effects {\`<br>
 `\`<br>
