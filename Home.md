@@ -15,7 +15,7 @@ Presets are a key element of Food Update 2.0 They determine what effects player 
 `{clear:"wither"}]\`<br>
 `\`<br>
 `}`<br>
-> The "\\" character is used to break lines without breaking commands. This will greatly improve a readability of the preset, since a preset is essentially one huge command.<br>
+> The `\` character is used to break lines without breaking commands. This will greatly improve a readability of the preset, since a preset is essentially one huge command.<br>
 Be careful: spaces, missing commas, and extra brackets will cause errors when loading your preset.
 
 This example illustrates the structure of presets
