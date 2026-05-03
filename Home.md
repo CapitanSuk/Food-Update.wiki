@@ -42,7 +42,7 @@ Each time the datapack is loaded, it will load all available presets. A preset w
 * draft preset
 
 ### Default presets
-By default, the datapack only loads the preset from the file `data/food_update/function/preset.mcfunction`. However, it can also load some presets located in the `.../function/preset` folder, namely `draft.mcfunction` and old default presets if they were moved from the `.../function/preset/old` folder.
+By default, the datapack only loads a preset from the file `data/food_update/function/preset.mcfunction`. However, it can also load some presets located in the `.../function/preset` folder, namely `draft.mcfunction` and old default presets if they were moved from the `.../function/preset/old` folder.
 
 The datapack loads the old presets in order from newest to oldest.
 
