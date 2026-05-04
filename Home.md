@@ -30,7 +30,7 @@ This example illustrates the structure of presets
 |`{clear:"wither"}]`|`{clear:"<effect ID>"}]`|A second effect for this FU_ID. In this case, the "/effect clear" command is used, as reflected in the syntax. **Note that there is no comma at the end, as this is the last FU_ID in the list**|
 |`}`||End of the data|
 
-Knowing this structure, you can create your own presets or modify existing ones to suit your needs.
+Knowing this structure, you can create your own presets or modify existing ones to suit your needs. Food Update supports up to 256 effects per FU_ID, but this doesn't mean you have to use the full limit :)
 
 <a name="presets_loading"></a>
 ## Preset loading
