@@ -56,4 +56,4 @@ To add your preset to the load queue, open the `data/food_update/tags/function/p
 If you have multiple presets that partially conflict with each other, you can add a preferred one to the `#food_update:preset_forced` tag. In other cases, using this tag is not recommended.
 
 ## Debugging
-While working on a preset, you may need to make edits on the fly using the `/data` command. To disable automatic preset loading, which overwrites all data, enable debug mode with the command `/function food_update:debug/on`. Also, when debug mode is enabled, a message is sent to the chat each time an effect is applied to a player, helping you spot issues. To turn off debug mode, use the command `/function food_update:debug/off`.
+While working on a preset, you may need to make edits on the fly using the `/data` command. To disable automatic preset loading, enable debug mode with the command `/function food_update:debug/on`. Also, when debug mode is enabled, a message is sent to the chat each time an effect is applied to a player, helping you spot issues. To turn off debug mode, use the command `/function food_update:debug/off`.
