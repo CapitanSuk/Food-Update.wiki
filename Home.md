@@ -32,6 +32,8 @@ This example illustrates the structure of presets
 
 Knowing this structure, you can create your own presets or modify existing ones to suit your needs. Food Update supports up to 255 effects per FU_ID, but this doesn't mean you have to use the full limit :)
 
+Since the datapack uses the `/effect` command to give and clear effects, it supports non-vanilla effects.
+
 <a name="presets_loading"></a>
 ## Preset loading
 Each time the datapack is loaded, it will load all available presets. A preset will not affect FU_IDs that are not specified in it, but will completely overwrite effects for FU_IDs that are included in it. This can cause preset conflicts. For a more controlled result, Food Update uses the following loading order:
