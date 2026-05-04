@@ -4,7 +4,7 @@ Here you will learn how to change the food balance and create your own addon for
 **This page is under construction**
 
 # Basics. Presets
-Presets are a key element of Food Update 2.0 They determine what effects player will gain or lose from eating food. Each preset is written in an `.mcfunction` file and looks something like this:<br>
+Presets are a key element of Food Update 2.0 They determine what effects player will gain or lose from eating food. Each preset is written in a function file (`.mcfunction`) and looks something like this:<br>
 `data merge storage food_update:effects {\`<br>
 `\`<br>
 `Apple:[\`<br>
