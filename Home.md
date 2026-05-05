@@ -112,12 +112,13 @@ When the advancement is completed, it will trigger this FU_ID function, which in
 # Troubleshooting
 Your preset/addon isn't works and you don't know why? You can take a few steps to fix the problem. While in a world with Food Update and your addon:
 1. Use the `/datapack list` command to make sure that the datapacks enabled.
-2. Use the `/function food_update:debug/off` command, then use the `/reload` command and check your preset/addon again.
-3. Use the `/function food_update:preset/<your preset name>` command to check that preset isn't broken. If the preset doesn't appear for auto-completion, open the function file and check for extra/missing characters, including `\`.
-4. Use the `/function #food_update:preset` command to check that the tag works fine. If the tag doesn't appear for auto-completion or you don't see your preset in the list of completed functions, check your tag file.
-5. If the addon uses custom FU_IDs, use the `/function food_update:advancement/<FU_ID function name>` command to check that these functions work. If the function doesn't appear for auto-completion, you most likely accidentally deleted a character in it. If the function appear and you do not get expected effects after using the command, check that the FU_ID is specified correctly in the file, and the effects for this FU_ID are specified correctly in the preset.
-6. Use the `/advancement revoke @s from food_update:root` command to make sure you didn't get all the advancements due to a bug. If the command has revoked 40+ default advancements from you, please report the issue on GitHub.
+2. Use the `/function food_update:preset/draft` command to check that you don't have the draft preset. Otherwise, make sure it doesn't overlap your preset.
+3. Use the `/function food_update:debug/off` command, then use the `/reload` command and check your preset/addon again.
+4. Use the `/function food_update:preset/<your preset name>` command to check that preset isn't broken. If the preset doesn't appear for auto-completion, open the function file and check for extra/missing characters, including `\`.
+5. Use the `/function #food_update:preset` command to check that the tag works fine. If the tag doesn't appear for auto-completion or you don't see your preset in the list of completed functions, check your tag file.
+6. If the addon uses custom FU_IDs, use the `/function food_update:advancement/<FU_ID function name>` command to check that these functions work. If the function doesn't appear for auto-completion, you most likely accidentally deleted a character in it. If the function appear and you do not get expected effects after using the command, check that the FU_ID is specified correctly in the file, and the effects for this FU_ID are specified correctly in the preset.
+7. Use the `/advancement revoke @s from food_update:root` command to make sure you didn't get all the advancements due to a bug. If the command has revoked 40+ default advancements from you, please report the issue on GitHub.
     1. If the addon uses custom FU_IDs and the command only revoked a few advancements, check each item you're seeing issues with. To do this, consume the item and then use the `/advancement revoke @s only food_update:<FU_ID advancement name>` command. If the advancement doesn't appear for auto-completion, open the advancement file and check for extra/missing characters or other critical errors. If the advancement appeared and was revoked after using the command, check `reward` in the advancement file.
-> 6. i. If the advancement is located in a subfolder of the `advancement`/`advancements` folder, you must specify all subfolders in the path to the file
+> 7. i. If the advancement is located in a subfolder of the `advancement`/`advancements` folder, you must specify all subfolders in the path to the file
 
 If you still can't fix the issue, please report it on Food Update GitHub. I'll try to help you.
