@@ -16,7 +16,7 @@ Presets are a key element of Food Update 2.0 They determine what effects player 
 `\`<br>
 `}`<br>
 > The `\` character is used to break lines without breaking commands. This will greatly improve a readability of the preset, since a preset is essentially one huge command.<br>
-Be careful: spaces, missing commas, and extra brackets will cause errors when loading your preset.
+Be careful: spaces, missing commas, and extra brackets will cause errors when loading your preset
 
 This example illustrates the format of presets
 
@@ -53,7 +53,7 @@ The datapack loads the old presets in order from newest to oldest.
 After loading the default presets (except for the draft), the datapack loads custom presets included in the `#food_update:preset` and `#food_update:preset_forced` tags. It's recommended to place custom presets in the `data/food_update/function/preset` folder. For convenience, you can use the `draft.mcfunction` file when creating a preset and rename it later. Please give presets unique names to avoid unnecessary conflicts.
 
 To add your preset to the load queue, open the `data/food_update/tags/function/preset.json` file and write the preset name to the comma-separated list, so it looks like `{"values": [...,"food_update:preset/<your preset name without .mcfunction>"]}`.
-> Note that to add a preset to versions before 1.21, all the above steps must be performed in `functions` folders, not `function` ones. For compatibility with all versions, the files must be duplicated in both folder types.
+> Note that to add a preset to versions before 1.21, all the above steps must be performed in `functions` folders, not `function` ones. For compatibility with all versions, the files must be duplicated in both folder types
 
 If you have multiple presets that partially conflict with each other, you can add a preferred one to the `#food_update:preset_forced` tag. In other cases, using this tag is not recommended.
 
@@ -88,7 +88,7 @@ If you want to:
 then you will have to create new FU_IDs and possibly change the existing ones.
 
 When creating a preset file, you can use any words as FU_IDs, and they will be written to the storage. However, for the datapack to reference them, you need to create an advancement and a function for each new FU_ID.
-> It is recommended to name advancements and functions the same as FU_IDs associated with them. As example, for the `Sesame_Bun` FU_ID, use the `sesame_bun.json` and `sesame_bun.mcfunction` files. Keep in mind that advancement and function names should not contain capital letters. In general, you should avoid capital letters, spaces, and special characters in any file and folder names.
+> It is recommended to name advancements and functions the same as FU_IDs associated with them. As example, for the `Sesame_Bun` FU_ID, use the `sesame_bun.json` and `sesame_bun.mcfunction` files. Keep in mind that advancement and function names should not contain capital letters. In general, you should avoid capital letters, spaces, and special characters in any file and folder names
 
 ## Creating an advancement
 The adavancement is required for the game to react to a player's food consumption and trigger a chain of functions. First, navigate to your addon's `data/food_update` folder and create an `advancement` folder (or `advancements` for versions below 1.21). If you want, you can create another folder inside the `advancement` folder to conveniently group your advancements, and name it whatever you like. I apologize if I am explaining things that are too obvious.
@@ -105,7 +105,7 @@ Even though the advancement is ready, it's best to test it on a fully assembled 
 ## Creating a FU_ID function
 Navigate to your addon's `data/food_update/function` folder and create an `advancement` folder. Inside this new folder, create an `.mcfunction` file. The advancement created earlier must reference to it. Add just one line to the file:<br>
 `function food_update:main/ate_food {FU_ID:"<FU_ID>"}`
-> Please note that the name of _this_ `advancement` folder remains the same regardless of the game version.
+> Please note that the name of _this_ `advancement` folder remains the same regardless of the game version
 
 When the advancement is completed, it will trigger this FU_ID function, which in turn will give the mechanisms built into Food Update all the information they need to apply the correct effects.
 
