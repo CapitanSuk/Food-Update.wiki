@@ -48,12 +48,39 @@ By default, the datapack only loads a preset from the file `data/food_update/fun
 
 The datapack loads the old presets in order from newest to oldest.
 
+<a name="custom_presets"></a> 
 ### Custom presets
-After loading the default presets (except for the draft), the datapack loads custom presets included in the `#food_update:preset` and `#food_update:preset_forced` tags. It's recommended to place custom presets in the `data/food_update/function/preset` folder. Please give presets unique names to avoid unnecessary conflicts.
+After loading the default presets (except for the draft), the datapack loads custom presets included in the `#food_update:preset` and `#food_update:preset_forced` tags. It's recommended to place custom presets in the `data/food_update/function/preset` folder. For convenience, you can use the `draft.mcfunction` file when creating a preset and rename it later. Please give presets unique names to avoid unnecessary conflicts.
 
 To add your preset to the load queue, open the `data/food_update/tags/function/preset.json` file and write the preset name to the comma-separated list, so it looks like `{"values": [...,"food_update:preset/<your preset name without .mcfunction>"]}`.
+> Note that to add a preset to versions before 1.21, all the above steps must be performed in `functions` folders, not `function` ones. For compatibility with all versions, the files must be duplicated in both folder types.
 
 If you have multiple presets that partially conflict with each other, you can add a preferred one to the `#food_update:preset_forced` tag. In other cases, using this tag is not recommended.
 
 ## Debugging
 While working on a preset, you may need to make edits on the fly using the `/data` command. To disable automatic preset loading, enable debug mode with the command `/function food_update:debug/on`. Also, when debug mode is enabled, a message is sent to the chat each time an effect is applied to a player, helping you spot issues. To turn off debug mode, use the command `/function food_update:debug/off`.
+
+# Creating an addon
+Once you've created a preset, you might want to share it, quickly add it to new worlds, and easily disable it when needed. To do this, you'll need to move the preset to a separate datapack.
+
+If you've ever created datapacks, you'll find creating an addon for Food Update fairly straightforward. But even if this is your first time, everything should go smoothly if you follow the instructions below:
+1. Create a new folder in any convenient location (for example, on your desktop) and give it a name — this will be the name of your addon
+2. Create a `pack.mcmeta` file inside the folder or copy this file from the Food Update datapack. In the first case, you'll have to fill out the file yourself, which [this Minecraft Wiki page](https://minecraft.wiki/w/Pack.mcmeta) can help with. In the second case, you'll only need to change the description
+3. Inside your datapack folder, create folders so that they form the path `data/food_update/function/preset`
+4. Move your preset to the `preset` folder or create a new file `<preset name>.mcfunction` and write the new preset in it. If you used a draft preset to create your own, make sure to rename your preset and delete the draft from the main datapack
+5. Create a `tags` folder inside the `data/food_update` folder, and inside the `tags` folder, create a `function` folder
+6. Copy `preset.json` and `preset_forced.json` files to the `data/food_update/tags/function` folder from the same folder in the Food Update datapack. If you haven't already, add your preset to the `preset.json` file as described [above](#custom_presets). Check that the tag files in the main datapack don't contain presets that you've moved to a separate datapack. Also check that the tag files in your datapack don't contain presets that you haven't added to it. Having "non-existent" functions in tags can cause errors
+
+> Obviously, if you're making an addon for versions below 1.21, `functions` folders are created instead of `function` ones. If you want compatibility with all versions, after the steps above, copy the contents of the `function` folders to the `functions` folders.
+
+Done! Test your datapack by adding it to any world with Food Update enabled and entering the world (or using the `/reload` command). If the instructions were clear and you followed everything correctly, your preset should overwrite the default one.
+
+You can disable and enable addons using the `/datapack disable` and `/datapack enable` commands. In a world without commands, you can remove an addon by deleting it from a `datapacks` folder, but you will have to re-enter the world to apply the changes.
+
+# Advanced datapacking. Creating new FU_IDs
+If you want to:
+* add extra effects from drinking potions, ominous bottles, or add unique effects from each type of suspicious stew
+* add unique effects to food with `custom_model_data`
+* change the balance of food from mods (idk why you would want to do this via datapack instead of code, but you can)
+
+then you will have to create new FU_IDs and possibly change the existing ones.
