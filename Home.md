@@ -18,7 +18,7 @@ Presets are a key element of Food Update 2.0 They determine what effects player 
 > The `\` character is used to break lines without breaking commands. This will greatly improve a readability of the preset, since a preset is essentially one huge command.<br>
 Be careful: spaces, missing commas, and extra brackets will cause errors when loading your preset.
 
-This example illustrates the structure of presets
+This example illustrates the format of presets
 
 |Example|Syntax|Description|
 |---|---|---|
@@ -64,12 +64,14 @@ While working on a preset, you may need to make edits on the fly using the `/dat
 Once you've created a preset, you might want to share it, quickly add it to new worlds, and easily disable it when needed. To do this, you'll need to move the preset to a separate datapack.
 
 If you've ever created datapacks, you'll find creating an addon for Food Update fairly straightforward. But even if this is your first time, everything should go smoothly if you follow the instructions below:
-1. Create a new folder in any convenient location (for example, on your desktop) and give it a name — this will be the name of your addon
-2. Create a `pack.mcmeta` file inside the folder or copy this file from the Food Update datapack. In the first case, you'll have to fill out the file yourself, which [this Minecraft Wiki page](https://minecraft.wiki/w/Pack.mcmeta) can help with. In the second case, you'll only need to change the description
-3. Inside your datapack folder, create folders so that they form the path `data/food_update/function/preset`
-4. Move your preset to the `preset` folder or create a new file `<preset name>.mcfunction` and write the new preset in it. If you used a draft preset to create your own, make sure to rename your preset and delete the draft from the main datapack
-5. Create a `tags` folder inside the `data/food_update` folder, and inside the `tags` folder, create a `function` folder
-6. Copy `preset.json` and `preset_forced.json` files to the `data/food_update/tags/function` folder from the same folder in the Food Update datapack. If you haven't already, add your preset to the `preset.json` file as described [above](#custom_presets). Check that the tag files in the main datapack don't contain presets that you've moved to a separate datapack. Also check that the tag files in your datapack don't contain presets that you haven't added to it. Having "non-existent" functions in tags can cause errors
+1. Create a new folder in any convenient location (for example, on your desktop) and give it a name — this will be the name of your addon.
+2. Create a `pack.mcmeta` file inside the folder or copy this file from the Food Update datapack. In the first case, you'll have to fill out the file yourself, which [this Minecraft Wiki page](https://minecraft.wiki/w/Pack.mcmeta) can help with. In the second case, you'll only need to change the description.
+3. Inside your datapack folder, create folders so that they form the path `data/food_update/function/preset`.
+4. Move your preset to the `preset` folder or create a new file `<preset name>.mcfunction` and write the new preset in it. If you used a draft preset to create your own, make sure to rename your preset and delete the draft from the main datapack.
+5. Create a `tags` folder inside the `data/food_update` folder, and inside the `tags` folder, create a `function` folder.
+6. Copy `preset.json` and `preset_forced.json` files to the `data/food_update/tags/function` folder from the same folder in the Food Update datapack. If you haven't already, add your preset to the `preset.json` file as described [above](#custom_presets). Check that the tag files in the main datapack don't contain presets that you've moved to a separate datapack. Also check that the tag files in your datapack don't contain presets that you haven't added to it. Having "non-existent" functions in tags can cause errors.
+
+If you downloaded Food Update from official sources, it will already include a template for creating an addon, including the `pack.mcmeta` file, all the necessary folders, and tag files.
 
 > Obviously, if you're making an addon for versions below 1.21, `functions` folders are created instead of `function` ones. If you want compatibility with all versions, after the steps above, copy the contents of the `function` folders to the `functions` folders.
 
@@ -84,3 +86,38 @@ If you want to:
 * change the balance of food from mods (idk why you would want to do this via datapack instead of code, but you can)
 
 then you will have to create new FU_IDs and possibly change the existing ones.
+
+When creating a preset file, you can use any words as FU_IDs, and they will be written to the storage. However, for the datapack to reference them, you need to create an advancement and a function for each new FU_ID.
+> It is recommended to name advancements and functions the same as FU_IDs associated with them. As example, for the `Sesame_Bun` FU_ID, use the `sesame_bun.json` and `sesame_bun.mcfunction` files. Keep in mind that advancement and function names should not contain capital letters. In general, you should avoid capital letters, spaces, and special characters in any file and folder names.
+
+## Creating an advancement
+The adavancement is required for the game to react to a player's food consumption and trigger a chain of functions. First, navigate to your addon's `data/food_update` folder and create an `advancement` folder (or `advancements` for versions below 1.21). If you want, you can create another folder inside the `advancement` folder to conveniently group your advancements, and name it whatever you like. I apologize if I am explaining things that are too obvious.
+
+Next, you need to create an advancement file. Since this is a complex topic, if you don't know how to create advancements, check out [this Minecraft Wiki page](https://minecraft.wiki/w/Advancement_definition#File_format) and use [the _misode's_ advancement generator](https://misode.github.io/advancement/) — that's my personal recommendation. Only general points will be described here:
+* do not add `display` to the advancement
+* in `parent` set `food_update:root`. That way, if something goes wrong, Food Update will automatically revoke your advancement when a player eat something else
+* in `criteria`, create a criterion with the `minecraft:cosume_item` trigger and specify item that should give effects when consumed. You can specify additional criteria if necessary
+* you don't have to add `requirements` if all criteria must be met at once
+* in `rewards` set the function `food_update:advancement/<your FU_ID function name without .mcfunction>`
+
+Even though the advancement is ready, it's best to test it on a fully assembled addon. If this is your first datapack, it may take some time to get to grips with the advancement. However, creating an advancement is the most important step when creating an addon with a new FU_ID.
+
+## Creating a FU_ID function
+Navigate to your addon's `data/food_update/function` folder and create an `advancement` folder. Inside this new folder, create an `.mcfunction` file. The advancement created earlier must reference to it. Add just one line to the file:<br>
+`function food_update:main/ate_food {FU_ID:"<FU_ID>"}`
+> Please note that the name of _this_ `advancement` folder remains the same regardless of the game version.
+
+When the advancement is completed, it will trigger this FU_ID function, which in turn will give the mechanisms built into Food Update all the information they need to apply the correct effects.
+
+# Troubleshooting
+Your preset/addon isn't works and you don't know why? You can take a few steps to fix the problem. While in a world with Food Update and your addon:
+1. Use the `/datapack list` command to make sure that the datapacks enabled.
+2. Use the `/function food_update:debug/off` command, then use the `/reload` command and check your preset/addon again.
+3. Use the `/function food_update:preset/<your preset name>` command to check that preset isn't broken. If the preset doesn't appear for auto-completion, open the function file and check for extra/missing characters, including `\`.
+4. Use the `/function #food_update:preset` command to check that the tag works fine. If the tag doesn't appear for auto-completion or you don't see your preset in the list of completed functions, check your tag file.
+5. If the addon uses custom FU_IDs, use the `/function food_update:advancement/<FU_ID function name>` command to check that these functions work. If the function doesn't appear for auto-completion, you most likely accidentally deleted a character in it. If the function appear and you do not get expected effects after using the command, check that the FU_ID is specified correctly in the file, and the effects for this FU_ID are specified correctly in the preset.
+6. Use the `/advancement revoke @s from food_update:root` command to make sure you didn't get all the advancements due to a bug. If the command has revoked 40+ default advancements from you, please report the issue on GitHub.
+    1. If the addon uses custom FU_IDs and the command only revoked a few advancements, check each item you're seeing issues with. To do this, consume the item and then use the `/advancement revoke @s only food_update:<FU_ID advancement name>` command. If the advancement doesn't appear for auto-completion, open the advancement file and check for extra/missing characters or other critical errors. If the advancement appeared and was revoked after using the command, check `reward` in the advancement file.
+> 6. i. If the advancement is located in a subfolder of the `advancement`/`advancements` folder, you must specify all subfolders in the path to the file
+
+If you still can't fix the issue, please report it on Food Update GitHub. I'll try to help you.
