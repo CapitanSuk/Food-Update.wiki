@@ -73,7 +73,7 @@ If you've ever created datapacks, you'll find creating an addon for Food Update 
 
 If you downloaded Food Update from official sources, it will already include a template for creating an addon, including the `pack.mcmeta` file, all the necessary folders, and tag files.
 
-> Obviously, if you're making an addon for versions below 1.21, `functions` folders are created instead of `function` ones. If you want compatibility with all versions, after the steps above, copy the contents of the `function` folders to the `functions` folders.
+> Obviously, if you're making an addon for versions below 1.21, `functions` folders are created instead of `function` ones. If you want compatibility with all versions, after the steps above, copy the contents of the `function` folders to the `functions` folders
 
 Done! Test your datapack by adding it to any world with Food Update enabled and entering the world (or using the `/reload` command). If the instructions were clear and you followed everything correctly, your preset should overwrite the default one.
 
