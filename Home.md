@@ -102,6 +102,12 @@ Next, you need to create an advancement file. Since this is a complex topic, if 
 
 Even though the advancement is ready, it's best to test it on a fully assembled addon. If this is your first datapack, it may take some time to get to grips with the advancement. However, creating an advancement is the most important step when creating an addon with a new FU_ID.
 
+### Overlays
+The item format has changed in version 1.20.5. If you use data more complex than item IDs, advancements from 1.20.2-1.20.4 will likely be incompatible with 1.20.5-1.20.6. To resolve this, you will need to create an overlay for the datapack format `41`, as is done in the main Food Update datapack, and place advancements in the 1.21+ format there. Depending on your criteria, you may need to create additional overlays. However, there is no need to place functions in overlays; functions work correctly in any version.
+
+### Alternative methods
+Before version 1.20.5, player cake consumption couldn't be tracked through achievements, so scoreboards were used instead. However, scoreboards require regular value checks via function. For this purpose, Food Update includes a 3-tick timer that can be connected to any function by adding this function to the `#food_update:timer` tag. In version 1.20.5 and higher the timer is cut for optimization purposes.
+
 ## Creating a FU_ID function
 Navigate to your addon's `data/food_update/function` folder and create an `advancement` folder. Inside this new folder, create an `.mcfunction` file. The advancement created earlier must reference to it. Add just one line to the file:<br>
 `function food_update:main/ate_food {FU_ID:"<FU_ID>"}`
