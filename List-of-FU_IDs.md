@@ -1,5 +1,5 @@
 The conditions use the advancement trigger "minecraft:consume_item" unless otherwise specified.
-# Food Update 2.1
+# Food Update 2.1 (last version)
 |FU_ID|Effect|Condition|
 |---|---|---|
 |Apple|Regeneration II 0:08|minecraft:apple|
