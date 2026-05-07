@@ -1,4 +1,4 @@
-# List of default FU_IDs and effects (Food Update 2.1)
+# Food Update 2.1
 The conditions use the advancement trigger "minecraft:consume_item" unless otherwise specified.
 
 |FU_ID|Effect|Condition|
