@@ -43,5 +43,5 @@ The conditions use the advancement trigger "minecraft:consume_item" unless other
 |Spider_Eye|Haste II 1:00|minecraft:spider_eye|
 |Suspicious_Stew|Resistance I 16:00|minecraft:suspicious_stew|
 |Sweet_Berries|Regeneration II 0:04|minecraft:sweet_berries|
-|Tropical_Fish|Resistance II 5:00<>Luck III 5:00|minecraft:tropical_fish|
+|Tropical_Fish|Resistance II 5:00<br>Luck III 5:00|minecraft:tropical_fish|
 |Water_Bottle|Hunger XXXX 0:04|minecraft:potion {potion: "minecraft:water"}|
