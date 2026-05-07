@@ -1,7 +1,7 @@
 Welcome to the Food Update wiki!<br>
 Here you will learn how to change the food balance and create your own addon for the datapack.
 
-**This page is under construction**
+Information about new effects of food in Food Update is on [another page](https://github.com/CapitanSuk/Food-Update/wiki/List-of-FU_IDs).
 
 # Basics. Presets
 Presets are a key element of Food Update 2.0 They determine what effects player will gain or lose from eating food. Each preset is written in a function file (`.mcfunction`) and looks something like this:<br>
