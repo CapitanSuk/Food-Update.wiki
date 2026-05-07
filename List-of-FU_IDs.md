@@ -47,7 +47,7 @@ The conditions use the advancement trigger "minecraft:consume_item" unless other
 |Water_Bottle|Hunger XXXX 0:04|minecraft:potion {potion: "minecraft:water"}|
 # Old versions
 ## Food Update 1.0
-Note: This is a preset that transfers the balance from version 1.0 to version 2.0. Food Update 1.0 does not support FU_IDs.
+Note: This is a preset that transfers the food balance from version 1.0 to version 2.0. Food Update 1.0 does not support FU_IDs.
 
 |FU_ID|Effect|Condition|
 |---|---|---|
