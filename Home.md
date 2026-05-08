@@ -130,4 +130,4 @@ Your preset/addon isn't works and you don't know why? You can take a few steps t
     1. **If the addon uses custom FU_IDs** and the command only revoked a few advancements, check each item you're seeing issues with. To do this, consume the item and then use the `/advancement revoke @s only food_update:<FU_ID advancement name>` command. If the advancement doesn't appear for auto-completion, open the advancement file and check for extra/missing characters or other critical errors. If the advancement appeared and was revoked after using the command, check `reward` in the advancement file.
 > 7. i. If the advancement is located in a subfolder of the `advancement`/`advancements` folder, you must specify all subfolders in the path to the file so it looks like `/advancement revoke @s only food_update:<subfolder>/<subsubfoled>/.../<FU_ID advancement name>`
 
-If you still can't fix the issue, please report it on Food Update GitHub. I'll try to help you.
+If you still can't fix the issue, I'll try to help you on the [Discord server](https://discord.gg/YVnyZegeZD).
