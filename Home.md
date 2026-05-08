@@ -112,7 +112,7 @@ Before version 1.20.5, player cake consumption couldn't be tracked through advan
 Navigate to your addon's `data/food_update/function` folder and create an `advancement` folder. Inside this new folder, create an `.mcfunction` file. The advancement created earlier must reference to it. Add just one of the lines to the file, depending on your goals:<br>
 |Function|Application|
 |---|---|
-|`function food_update:main/ate_food {FU_ID:"<FU_ID>"}`|Giving effects for consuming items specified in the advancement. Primarily for items with `custom_model_data` or `custom_data`, but if you only specified item ID, effects will be given for any item of that type|
+|`function food_update:main/ate_food {FU_ID:"<FU_ID>"}`|Giving effects for consuming items specified in the advancement. Primarily for items with `custom_model_data` or `custom_data`, but if you only specified the item ID, effects will be given for any item with the same ID|
 |`function food_update:main/custom_data_filter {FU_ID:"<FU_ID>"}`|Giving effects for consuming items without `custom_model_data` and `custom_data` (consuming default items)|
 > Please note that the name of _this_ `advancement` folder remains the same regardless of the game version
 
