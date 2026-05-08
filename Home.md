@@ -106,14 +106,17 @@ Even though the advancement is ready, it's best to test it on a fully assembled 
 The item format has changed in version 1.20.5. If you use data more complex than item IDs, advancements from 1.20.2-1.20.4 will likely be incompatible with 1.20.5-1.20.6. To resolve this, you will need to create an overlay for the datapack format `41`, as is done in the main Food Update datapack, and place advancements in the 1.21+ format there. Depending on your criteria, you may need to create additional overlays.
 
 ### Alternative methods
-Before version 1.20.5, player cake consumption couldn't be tracked through advancements, so scoreboards were used instead. However, scoreboards require regular value checks via function. For this purpose, Food Update includes a 3-tick timer that can be connected to any function by adding this function to the `#food_update:timer` tag. In version 1.20.5 and higher the timer is cut for optimization.
+Before version 1.20.5, player cake consumption couldn't be tracked through advancements, so scoreboards were used instead. However, scoreboards require regular value checks via function. For this purpose, Food Update includes a 3-tick timer that can be connected to any function by adding this function to the `#food_update:timer` tag. In versions 1.20.5 and higher the timer is cut for optimization.
 
 ## Creating a FU_ID function
-Navigate to your addon's `data/food_update/function` folder and create an `advancement` folder. Inside this new folder, create an `.mcfunction` file. The advancement created earlier must reference to it. Add just one line to the file:<br>
-`function food_update:main/ate_food {FU_ID:"<FU_ID>"}`
+Navigate to your addon's `data/food_update/function` folder and create an `advancement` folder. Inside this new folder, create an `.mcfunction` file. The advancement created earlier must reference to it. Add just one line to the file depending on your goals:<br>
+|Function|Application|
+|---|---|
+|`function food_update:main/ate_food {FU_ID:"<FU_ID>"}`|Giving effects for consuming items with `custom_model_data` or `custom_data` specified in the advancement|
+|`function food_update:main/custom_data_filter {FU_ID:"<FU_ID>"}`|Giving effects for consuming items without `custom_model_data` and `custom_data` (consuming default items)|
 > Please note that the name of _this_ `advancement` folder remains the same regardless of the game version
 
-When the advancement is triggered, it will run this FU_ID function, which in turn will start the mechanisms built into Food Update. All you need to make sure is that you have specified the FU_ID correctly in this function and in your preset.
+When the advancement is awarded, it will run this FU_ID function, which in turn will start the mechanisms built into Food Update. All you need to make sure is that you have specified the FU_ID correctly in this function and in your preset.
 
 # Troubleshooting
 Your preset/addon isn't works and you don't know why? You can take a few steps to fix the problem. While in a world with Food Update and your addon:
